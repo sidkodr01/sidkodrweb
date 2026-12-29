@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#0d0f12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230d0f12'/%3E%3Cpath d='M33 9H15a5.5 5.5 0 0 0 0 11h10a5.5 5.5 0 0 1 0 11H7' fill='none' stroke='%23ffb300' stroke-width='8'/%3E%3Cpath d='M33 9H15a5.5 5.5 0 0 0 0 11h10a5.5 5.5 0 0 1 0 11H7' fill='none' stroke='%230d0f12' stroke-width='1.4' stroke-dasharray='4 3'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch{}</script>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo-rupee.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+20B9}
@@ -32,11 +33,34 @@
   --text:#edf1f5;
   --signal:#ffb300;
   --needle:#ff5a1f;
+  --soft:#c9d1db;      /* body text in panels */
+  --accent:#ffb300;    /* amber as text or outline */
+  --road:#ffb300;--lane:#0d0f12;
+  --shade:rgba(13,15,18,.38);
+  --cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23c3cad3' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1z'/%3E%3C/svg%3E");
   --sans:Archivo,"Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --small:.875rem;
   --gutter:clamp(1rem,4vw,3rem);
 }
+
+/* Light mode. The dials, the illustrations and the blueprint sheet stay dark, as the real things are. */
+html.light{
+  color-scheme:light;
+  --asphalt:#eef1f4;
+  --panel:#fff;
+  --line:#c5cdd6;
+  --steel:#66758a;
+  --muted:#4b5664;
+  --text:#11151a;
+  --soft:#2b343e;
+  --accent:#865600;
+  --road:#11151a;--lane:#ffb300;
+  --shade:transparent;
+  --cloth:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%231b2027' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1z'/%3E%3C/svg%3E");
+}
+html.light :is(.face,.blue){--text:#edf1f5;--muted:#a7b1be;--accent:#ffb300;color:#edf1f5}
+html.light .logo.light{box-shadow:inset 0 0 0 1px var(--line)}
 
 /* ---------- Base ---------- */
 *{box-sizing:border-box;min-width:0}
@@ -46,7 +70,7 @@ h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
 ol,ul{list-style:none}
 img,svg{display:block}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{width:100%;max-width:84rem;margin-inline:auto;padding-inline:var(--gutter)}
 .mono{font-family:var(--mono);font-size:var(--small);line-height:1.5}
 .skip{position:absolute;left:1rem;top:-4rem;z-index:20;background:var(--signal);color:#0d0f12;padding:.75rem 1rem}
@@ -60,12 +84,16 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .menu{display:flex;flex:1;align-items:center;gap:1.5rem}
 .menu ul{display:flex;gap:1.1rem}
 .menu .reach{margin-left:auto}
-.menu a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:.9375rem;color:var(--muted);text-decoration:none}
+.menu a{white-space:nowrap;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:.9375rem;color:var(--muted);text-decoration:none}
 .menu a:hover{color:var(--text);text-decoration:underline}
 .menu .reach a{color:var(--text)}
 .lang{display:flex;flex:none;border:1px solid var(--line)}
 .lang button,.toggle{min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font:500 var(--small)/1 var(--mono);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--line);color:var(--text)}
+.theme{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.theme:hover,.toggle:hover{border-color:var(--text)}
+.theme svg{width:20px;height:20px}
+.theme .moon,.light .theme .sun{display:none}.light .theme .moon{display:block}
 .toggle{display:none;padding-inline:1rem;border:1px solid var(--line);color:var(--text);font-family:var(--sans)}
 
 /* ---------- Hero ---------- */
@@ -75,7 +103,7 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .role{font-size:clamp(1.1875rem,1.7vw,1.5rem);line-height:1.35;font-weight:500}
 .place{margin-top:.25rem;color:var(--muted)}
 .tagline{margin-top:1.1rem;font-family:var(--mono);font-size:1rem;line-height:1.5}
-.tagline em{font-style:normal;color:var(--signal)}
+.tagline em{font-style:normal;color:var(--accent)}
 .act{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
 .btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.5rem 1.35rem;border:1px solid var(--steel);font-weight:600;text-decoration:none}
 .btn:hover{border-color:var(--text)}
@@ -87,7 +115,7 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .proof{margin-top:.4rem;max-width:38rem}
 .proof+.proof{color:var(--muted)}
 .more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.more:hover{color:var(--signal)}
+.more:hover{color:var(--accent)}
 
 /* ---------- Dashboard (hero only) ----------
    Five round dials in a row, rev counter largest and central, as in the classic 911 (1968 on:
@@ -123,7 +151,7 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .face .when{font-family:var(--mono);font-size:var(--small);color:var(--muted)}
 .face .did{margin-top:.45rem;font-size:.9375rem;color:var(--text)}
 .face a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:600}
-.face a:hover{color:var(--signal)}
+.face a:hover{color:var(--accent)}
 /* The six-speed shifter is the only control: its gears are the six engineering roles, the needle answers. */
 .shifter{grid-column:1/-1;margin-top:1.75rem;text-align:center}
 .shifter h2{font-size:1.5rem}
@@ -150,8 +178,8 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 @media (prefers-reduced-motion:no-preference){.btn,.menu a{transition:background-color .15s,border-color .15s,color .15s}}
 
 /* ---------- Projects ---------- */
-/* Houndstooth, the seat fabric. Used once, under the hero. */
-.cloth{height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23c3cad3' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1z'/%3E%3C/svg%3E") 50% 0/16px 16px}
+/* Houndstooth, the classic seat fabric. Always beside text, never behind it. */
+.cloth{height:32px;background:var(--cloth) 50% 0/16px 16px}
 .sec{padding-block:clamp(3rem,7vw,5.5rem)}
 .sec+.sec:not(.blue){border-top:1px solid var(--line)}
 .blue+.sec{border-top:0!important}
@@ -207,16 +235,17 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .proj details{margin-top:auto;padding-top:.5rem}
 .proj summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 .proj summary::-webkit-details-marker,.job summary::-webkit-details-marker{display:none}
-.proj summary:hover{color:var(--signal)}
+.proj summary:hover{color:var(--accent)}
 h4{margin:0;font-size:1rem;font-weight:600}
-.proj details h4{margin-top:.6rem}.proj details p{padding-bottom:.4rem;color:#c9d1db}
+.proj details h4{margin-top:.6rem}.proj details p{padding-bottom:.4rem;color:var(--soft)}
 
 /* ---------- About ---------- */
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem clamp(2rem,6vw,6rem);margin-top:1.75rem}
 .lead{font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.3;font-weight:560;max-width:36rem}
 .about h3{margin-top:1.75rem;font-size:1.0625rem;font-weight:600}
-.about h3+p{margin-top:.3rem;max-width:40rem;color:#c9d1db}
+.about h3+p{margin-top:.3rem;max-width:40rem;color:var(--soft)}
 .spec{align-self:start;padding:1.5rem 1.75rem 1.75rem;background:var(--panel)}
+.spec::before{content:"";display:block;height:4rem;margin:-1.5rem -1.75rem 1.5rem;background:var(--cloth) 0 0/16px 16px}
 .spec h3:first-child{margin-top:0}
 .spec p{margin-top:.5rem}.spec p+p{margin-top:1rem}
 .spec b{color:var(--text);font-weight:600}
@@ -231,7 +260,7 @@ h4{margin:0;font-size:1rem;font-weight:600}
 .job summary::after{content:"";position:absolute;right:1.1rem;top:calc(50% - 8px);width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .job[open] summary::after{transform:translateY(5px) rotate(225deg)}
 .job summary:hover{background:var(--panel)}
-.job summary:hover strong{color:var(--signal)}
+.job summary:hover strong{color:var(--accent)}
 .logo{display:grid;place-items:center;height:4.5rem;padding:.6rem .9rem;background:#eef1f4}
 .logo.dark{background:#20262e}.logo.navy{background:#26295a}
 .logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
@@ -241,7 +270,9 @@ h4{margin:0;font-size:1rem;font-weight:600}
 .meta{text-align:right;color:var(--muted)}.meta span{display:block}.meta .mono{color:var(--text)}.meta .where{font-size:.9375rem}
 .job[open] summary{background:var(--panel)}
 .more-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 2rem;padding:1.25rem 1.5rem 1.75rem 11.25rem;background:var(--panel)}
-.more-in p{margin-top:.3rem;color:#c9d1db;font-size:1rem;line-height:1.55}
+.more-in{position:relative}
+.more-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9.5rem;background:var(--cloth) 0 0/16px 16px}
+.more-in p{margin-top:.3rem;color:var(--soft);font-size:1rem;line-height:1.55}
 .more-in .tags{grid-column:1/-1;font-size:var(--small);color:var(--muted)}
 .sub{margin-top:2.5rem;font-size:1.0625rem;font-weight:600;color:var(--muted)}
 .sub+.jobs{margin-top:.8rem}
@@ -267,18 +298,21 @@ h4{margin:0;font-size:1rem;font-weight:600}
 .comm{margin-top:1.5rem;border-bottom:1px solid var(--line)}
 .comm li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 9.5rem;gap:.25rem 2rem;padding-block:1.1rem;border-top:1px solid var(--line)}
 .comm h3{font-size:1.1875rem;font-weight:600;line-height:1.35}
-.comm p{color:#c9d1db}.comm .mono{text-align:right;color:var(--muted)}
+.comm p{color:var(--soft)}.comm .mono{text-align:right;color:var(--muted)}
 .gal{display:grid;grid-template-columns:2fr 1fr 2fr;gap:2rem 1.25rem;margin-top:1.75rem}
 .gal img{width:100%;height:auto}
 .gal{align-items:end}
 .gal figcaption{min-height:2.9em;margin-top:.6rem;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+/* Contact: a cloth seat centre with the text on a plain panel. */
+#contact{border-top:0;padding-block:clamp(3.5rem,9vw,7.5rem);background:linear-gradient(var(--shade) 0 0),var(--cloth) 50% 0/32px 32px}
+.seat{max-width:52rem;padding:clamp(1.5rem,4vw,3.25rem);border:3px solid var(--text);background:var(--asphalt)}
 #contact .lead{margin-top:1.25rem}
 .mail{margin-top:1.25rem;font-size:clamp(1.25rem,3.4vw,2.5rem);font-stretch:112%;font-weight:640;line-height:1.3;overflow-wrap:anywhere}
 .mail a{display:inline-block;min-height:44px;min-width:44px;padding-block:.5rem;text-decoration-color:var(--signal);text-decoration-thickness:3px}
-footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-top:1px solid var(--line)}
+footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem}
 
 /* ---------- Smaller screens ---------- */
-@media (max-width:78rem){
+@media (max-width:83rem){
   .toggle{display:block}
   .bar-in{gap:.75rem}
   .lang{margin-left:auto}
@@ -307,7 +341,8 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
   .job summary::after{right:.6rem;top:1.7rem}
   .logo{height:3.5rem;padding:.4rem .6rem}
   .meta{grid-column:2;text-align:left}
-  .more-in{grid-template-columns:minmax(0,1fr);padding:1rem 1.25rem 1.5rem}
+  .more-in{grid-template-columns:minmax(0,1fr);padding:2.25rem 1.25rem 1.5rem}
+  .more-in::before{right:0;bottom:auto;width:auto;height:16px}
   .figs figure,.figs .third{grid-column:1/-1}
   .comm li{grid-template-columns:minmax(0,1fr)}.comm .mono{text-align:left}.comm .mono br{display:none}.comm .mono span+span,.comm .mono span:last-child{margin-left:1rem}
   .gal{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.gal .wide{grid-column:1/-1}
@@ -323,10 +358,13 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
   .cluster{grid-template-columns:repeat(2,minmax(0,1fr))}
   .face{inset:23% 20% 11%}
   .face .co{font-size:1rem}.face .ro,.face .did{font-size:var(--small);line-height:1.25}
+  .face .ro{max-width:11rem;margin-inline:auto}
   .face .when{font-family:var(--sans)}
 }
+@media (max-width:28rem){
+  .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 @media (max-width:23rem){
-  .brand span{display:none}
   .gate span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
   .info{padding-inline:.9rem}
   .ecu{grid-template-columns:auto .8rem auto .8rem minmax(0,1fr)}
@@ -340,7 +378,7 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
 <header class="bar">
   <div class="wrap bar-in">
     <a class="brand" href="#main">
-      <svg viewBox="0 0 40 32" aria-hidden="true"><g fill="none"><path d="M35 5H13a5.5 5.5 0 0 0 0 11h14a5.5 5.5 0 0 1 0 11H5" stroke="#ffb300" stroke-width="8.5"/><path d="M35 5H13a5.5 5.5 0 0 0 0 11h14a5.5 5.5 0 0 1 0 11H5" stroke="#0d0f12" stroke-width="1.4" stroke-dasharray="4 3"/></g></svg>
+      <svg viewBox="0 0 40 32" aria-hidden="true"><g fill="none"><path d="M35 5H13a5.5 5.5 0 0 0 0 11h14a5.5 5.5 0 0 1 0 11H5" stroke="var(--road)" stroke-width="8.5"/><path d="M35 5H13a5.5 5.5 0 0 0 0 11h14a5.5 5.5 0 0 1 0 11H5" stroke="var(--lane)" stroke-width="1.4" stroke-dasharray="4 3"/></g></svg>
       <span>Siddarth Srinivas</span>
     </a>
     <nav class="menu" id="menu" aria-label="Main" data-de-aria-label="Hauptnavigation">
@@ -363,6 +401,10 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
       <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
       <button type="button" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
     </div>
+    <button class="theme" type="button" aria-label="Switch to light mode">
+      <svg class="sun" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="3.6"/><path d="M10 1v2.600M10 16.400V19M1 10h2.600M16.400 10H19M3.600 3.600l1.900 1.900M14.500 14.500l1.900 1.900M3.600 16.400l1.900-1.900M14.500 5.500l1.900-1.900"/></svg>
+      <svg class="moon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M17 12.300A7.500 7.500 0 0 1 7.700 3 7.500 7.500 0 1 0 17 12.300Z"/></svg>
+    </button>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" data-de="Menü">Menu</button>
   </div>
 </header>
@@ -701,7 +743,7 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
   </section>
 
   <section class="sec" id="contact">
-    <div class="wrap">
+    <div class="wrap"><div class="seat">
       <h2 data-de="Kontakt">Contact</h2>
       <p class="lead" data-de="Wenn bei Ihnen ein Modell das Labor verlassen soll, schreiben Sie mir.">If you have a model that needs to leave the lab, write to me.</p>
       <p class="mail"><a href="mailto:sidgerman123@gmail.com">sidgerman123@gmail.com</a></p>
@@ -710,7 +752,7 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
         <a class="btn" href="https://linkedin.com/in/sidkodr">LinkedIn</a>
         <a class="btn" href="https://github.com/sidkodr01">GitHub</a>
       </div>
-    </div>
+    </div></div>
   </section>
 </main>
 
@@ -826,6 +868,21 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
     const run = setInterval(() => { if (touched || ++i >= order.length) { clearInterval(run); readout.setAttribute('aria-live', 'polite'); return; } shift(order[i]); }, 340);
   }
 
+  // Theme: dark unless the visitor chose light before.
+  const root = document.documentElement, lamp = document.querySelector('.theme');
+  const showTheme = () => {
+    const light = root.classList.contains('light'), de = root.lang === 'de';
+    lamp.setAttribute('aria-label', light ? (de ? 'Dunkles Design einschalten' : 'Switch to dark mode') : (de ? 'Helles Design einschalten' : 'Switch to light mode'));
+    lamp.title = lamp.getAttribute('aria-label');
+    document.querySelector('meta[name=theme-color]').content = light ? '#eef1f4' : '#0d0f12';
+  };
+  lamp.addEventListener('click', () => {
+    const light = root.classList.toggle('light');
+    showTheme();
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch {}
+  });
+  showTheme();
+
   // Language: English lives in the HTML, German in data-de attributes.
   const texts = [...document.querySelectorAll('[data-de]')].map(el => [el, el.innerHTML]);
   const attrs = ['alt', 'aria-label'].flatMap(a =>
@@ -836,7 +893,7 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
     texts.forEach(([el, en]) => { el.innerHTML = de ? el.dataset.de : en; });
     attrs.forEach(([el, a, en]) => el.setAttribute(a, de ? el.getAttribute(`data-de-${a}`) : en));
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-    showGear(); placeKnob();
+    showGear(); placeKnob(); showTheme();
     try { localStorage.setItem('lang', lang); } catch {}
   };
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
