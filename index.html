@@ -93,8 +93,12 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
    Five round dials in a row, rev counter largest and central, as in the classic 911 (1968 on:
    black faces, white markings, red-orange needles, black bezels). Every reading is real:
    papers, German level, career in years, degree grade, local time. */
-.dash{display:grid;grid-template-columns:17.5fr 19.5fr 42fr 19.5fr 17.5fr;align-items:center;margin-top:clamp(1.75rem,4vh,2.75rem)}
+.cluster{display:grid;grid-template-columns:17.5fr 19.5fr 42fr 19.5fr 17.5fr;align-items:center;margin-top:clamp(1.75rem,4vh,2.75rem)}
 .dial{position:relative}
+/* Captions hang below their dial without moving it, so all five dials keep one centre line. */
+.dial p{position:absolute;top:100%;inset-inline:0;margin-top:.6rem;padding-inline:.4rem;text-align:center;font-size:.9375rem;line-height:1.35;color:var(--muted)}
+.dial.d1 p,.dial.d5 p{margin-top:calc(.6rem + 5.7%)}
+.dial p b{display:block;color:var(--text);font-weight:600}
 .dial svg{width:100%;height:auto}
 .dial.big{z-index:1;margin-inline:-1.1rem}
 .bezel{fill:#050607;stroke:#2f363f;stroke-width:var(--b,5)}
@@ -108,13 +112,11 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .needle path{fill:var(--needle)}
 .needle.pale path{fill:#f2f3f0}
 .cap-hub{fill:#1b1f25;stroke:#39414b;stroke-width:1.5}
-.labels{display:grid;grid-template-columns:17.5fr 19.5fr 42fr 19.5fr 17.5fr;margin-top:.9rem}
-.labels p{padding-inline:.6rem;text-align:center;font-size:.9375rem;line-height:1.35;color:var(--muted)}
-.labels b{display:block;color:var(--text);font-weight:600}
 
 /* The rev counter's face carries the selected role. */
 .face{position:absolute;inset:25% 23.5% 13%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.3}
 .face b{font-size:clamp(2.2rem,4.2vw,3.6rem);font-stretch:125%;font-weight:680;line-height:1;letter-spacing:-.02em}
+.face b small{font-size:1.0625rem;font-stretch:100%;font-weight:600;letter-spacing:0}
 .face span{display:block}
 .face .co{margin-top:.3rem;font-size:1.0625rem;font-weight:600}
 .face .ro{font-size:.9375rem}
@@ -123,7 +125,11 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .face a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:600}
 .face a:hover{color:var(--signal)}
 /* The six-speed shifter is the only control: its gears are the six engineering roles, the needle answers. */
-.labels .gate{width:100%;justify-self:center;transform:translateX(.75rem)}
+.shifter{grid-column:1/-1;margin-top:1.75rem;text-align:center}
+.shifter h2{font-size:1.5rem}
+.shifter>p{max-width:34rem;margin:.4rem auto 1.5rem;color:var(--muted)}
+.shifter .gate{width:100%;margin-inline:auto}
+@media (min-width:44rem){.shifter .gate{left:2rem}}
 .gate{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.75rem .5rem;max-width:36rem}
 .gate button{display:flex;align-items:center;gap:.65rem;min-height:3.25rem;padding:0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
 .gate i{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--asphalt);border:2px solid var(--steel);font:680 1.125rem/1 var(--sans);font-stretch:125%;transition:color .2s}
@@ -135,7 +141,7 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .gate .n i{border-color:var(--asphalt)}
 .gate .n span{margin-left:.65rem;padding-inline:.35rem;background:var(--asphalt);color:var(--muted);font-weight:400;font-size:var(--small)}
 .slots{position:absolute;inset:0;pointer-events:none}
-.slots u{position:absolute;top:22px;bottom:22px;width:6px;margin-left:19px;background:var(--line)}
+.slots u{position:absolute;left:0;top:22px;bottom:22px;width:6px;margin-left:19px;background:var(--line)}
 .slots u:nth-child(2){left:calc((100% + .5rem)/3)}
 .slots u:nth-child(3){left:calc((100% + .5rem)*2/3)}
 .slots u:nth-child(4){top:50%;bottom:auto;height:6px;left:0;width:calc((100% + .5rem)*2/3 + 6px);margin-top:-3px}
@@ -292,11 +298,10 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
 @media (max-width:60rem){
   .ident{grid-template-columns:minmax(0,1fr);gap:1.75rem}
   .feature{padding:1.25rem 0 0;border-left:0;border-top:1px solid var(--line)}
-  .dash,.labels{display:contents}
-  .cluster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem .75rem;margin-top:2.25rem}
+  .cluster{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:1.5rem .75rem;margin-top:2.25rem}
   .dial.big{order:1;grid-column:1/-1;width:100%;max-width:30rem;margin:0 auto}
-  .labels .gate{order:2;grid-column:1/-1;margin:.75rem auto 1.75rem;transform:none}
-  .dial:not(.big){order:4}.labels p{order:5;padding-inline:0}
+  .shifter{order:2;margin:0 0 1.25rem}
+  .dial:not(.big){order:3}.dial p,.dial.d1 p,.dial.d5 p{position:static;margin-top:.6rem;padding-inline:0}
   .card,.about,.projs{grid-template-columns:minmax(0,1fr)}
   .job summary{grid-template-columns:7rem minmax(0,1fr);align-items:start;padding-right:2.25rem}
   .job summary::after{right:.6rem;top:1.7rem}
@@ -316,8 +321,6 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
   .job summary{grid-template-columns:5.5rem minmax(0,1fr);gap:.4rem 1rem}
   .logo{height:3rem;padding:.3rem .5rem}.minor .logo{padding:.3rem .5rem}
   .cluster{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dial.d1,.dial.d2{order:4}.labels p.l1,.labels p.l2{order:5;margin-bottom:1.25rem}
-  .dial.d4,.dial.d5{order:6}.labels p.l4,.labels p.l5{order:7}
   .face{inset:23% 20% 11%}
   .face .co{font-size:1rem}.face .ro,.face .did{font-size:var(--small);line-height:1.25}
   .face .when{font-family:var(--sans)}
@@ -388,20 +391,18 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
     </div>
 
     <div class="cluster">
-      <div class="dash">
-        <div class="dial d1" aria-hidden="true"><svg viewBox="0 0 200 200"></svg></div>
-        <div class="dial d2" aria-hidden="true"><svg viewBox="0 0 200 200"></svg></div>
-        <div class="dial big">
-          <svg id="dial" viewBox="0 0 560 560" aria-hidden="true"></svg>
-          <div class="face"><div id="readout"></div><a id="entry" href="#education" data-de="Ganzer Eintrag">Full entry</a></div>
-        </div>
-        <div class="dial d4" aria-hidden="true"><svg viewBox="0 0 200 200"></svg></div>
-        <div class="dial d5" aria-hidden="true"><svg viewBox="0 0 200 200"></svg></div>
+      <div class="dial d1"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><p><b data-de="3 Publikationen">3 papers</b><span data-de="Zwei Zeitschriftenartikel, ein Konferenzbeitrag">Two journal articles, one conference paper</span></p></div>
+      <div class="dial d2"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><p><b data-de="Deutsch B1 / A2">German B1 / A2</b><span data-de="B1 Hören, A2 Lesen, Sprechen und Schreiben">B1 listening, A2 reading, speaking, writing</span></p></div>
+      <div class="dial big">
+        <svg id="dial" viewBox="0 0 560 560" aria-hidden="true"></svg>
+        <div class="face"><div id="readout"></div><a id="entry" href="#education" data-de="Ganzer Eintrag">Full entry</a></div>
       </div>
-      <div class="labels">
-        <p class="l1"><b data-de="3 Publikationen">3 papers</b><span data-de="Zwei Zeitschriftenartikel, ein Konferenzbeitrag">Two journal articles, one conference paper</span></p>
-        <p class="l2"><b data-de="Deutsch B1 / A2">German B1 / A2</b><span data-de="B1 Hören, A2 Lesen, Sprechen und Schreiben">B1 listening, A2 reading, speaking, writing</span></p>
-        <div class="gate" id="gate" role="group" aria-label="Engineering roles in order" data-de-aria-label="Technische Stationen der Reihe nach">
+      <div class="dial d4"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><p><b data-de="Bachelornote 1,7">Bachelor’s grade 1.7</b><span data-de="GPA 8,76/10, B.E. KI und Machine Learning">GPA 8.76/10, B.E. AI and Machine Learning</span></p></div>
+      <div class="dial d5"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><p><b id="clock">Chemnitz</b><span data-de="Ortszeit in Chemnitz">Local time in Chemnitz</span></p></div>
+      <div class="shifter">
+        <h2 id="shift-h" data-de="Durch meinen Werdegang schalten">Shift through my career</h2>
+        <p id="shift-p" data-de="Die Gänge 1 bis 6 sind meine sechs technischen Stationen, die älteste zuerst. Einen Gang wählen, und das große Instrument oben zeigt die Station. N führt zurück zu heute.">Gears 1 to 6 are my six engineering roles, oldest first. Pick a gear and the big dial above shows that role. N brings you back to today.</p>
+        <div class="gate" id="gate" role="group" aria-labelledby="shift-h" aria-describedby="shift-p">
           <div class="slots" aria-hidden="true"><u></u><u></u><u></u><u></u></div>
           <div class="knob" aria-hidden="true"></div>
           <button type="button" data-g="1" aria-pressed="false"><i>1</i><span>Flipick<small data-de="2023">2023</small></span></button>
@@ -411,9 +412,7 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
           <button type="button" data-g="2" aria-pressed="false"><i>2</i><span>Aster<small data-de="2024">2024</small></span></button>
           <button type="button" data-g="4" aria-pressed="false"><i>4</i><span>Simulatory<small data-de="2025–26">2025–26</small></span></button>
           <button type="button" data-g="6" aria-pressed="false"><i>6</i><span>Flipick<small data-de="2026">2026</small></span></button>
-      </div>
-        <p class="l4"><b data-de="Bachelornote 1,7">Bachelor’s grade 1.7</b><span data-de="GPA 8,76/10, B.E. KI und Machine Learning">GPA 8.76/10, B.E. AI and Machine Learning</span></p>
-        <p class="l5"><b id="clock">Chemnitz</b><span data-de="Ortszeit in Chemnitz">Local time in Chemnitz</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -793,6 +792,11 @@ footer{padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;border-
     readout.replaceChildren(...[['b', '', s.big || gear], ['span', 'co', s.co], ['span', 'ro', say(s.role)], ['span', 'when', say(s.when)], ['span', 'did', say(s.did)]].map(([t, c, x]) => {
       const e = document.createElement(t); e.className = c; e.textContent = x; return e;
     }));
+    if (+gear) {
+      const word = x => Object.assign(document.createElement('small'), { textContent: x });
+      readout.firstChild.prepend(word(i ? 'Station ' : 'Role '));
+      readout.firstChild.append(word(i ? ' von 6' : ' of 6'));
+    }
     needle.style.setProperty('--deg', deg(spotOf(s)) + 'deg');
     dial.querySelectorAll('.arc').forEach(a => a.classList.toggle('on', a.dataset.k === gear));
     gate.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gear));
